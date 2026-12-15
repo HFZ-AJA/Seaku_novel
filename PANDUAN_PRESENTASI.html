@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Presentasi SeakuNovel</title>
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#111827;
+      --muted:#4b5563;
+      --accent:#0369a1;
+      --on-accent:#ffffff;
+      --border:#e5e7eb;
+      --card-bg:#f8fafc;
+      --code-bg:#eef2f7;
+      --header-bg:#f3f4f6;
+      --row-alt:#f9fafb;
+    }
+    @media (prefers-color-scheme: dark){
+      :root{
+        --bg:#111827;
+        --text:#f3f4f6;
+        --muted:#9ca3af;
+        --accent:#7dd3fc;
+        --on-accent:#082f49;
+        --border:#374151;
+        --card-bg:#1f2937;
+        --code-bg:#1f2937;
+        --header-bg:#243447;
+        --row-alt:#192233;
+      }
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:72px}
+    body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:17px;line-height:1.7;color:var(--text);background:var(--bg)}
+    a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+    /* Bar atas sticky */
+    .top-bar{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border)}
+    .top-inner{max-width:720px;margin:0 auto;padding:12px 20px}
+    .top-title{margin:0;font-size:1.05rem;font-weight:600}
+
+    .content{max-width:720px;margin:0 auto;padding:0 20px}
+
+    /* Daftar isi */
+    .toc{margin:24px 0 8px}
+    .toc h2{margin:0 0 8px;font-size:.85rem;line-height:1.4;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:0;padding:0}
+    .toc-list{list-style:none;margin:0;padding:0}
+    .toc-list li{margin:0 0 4px}
+    .toc-list a{display:block;padding:12px 14px;border-radius:8px;color:var(--text);text-decoration:none}
+    .toc-list a:hover,.toc-list a:active{background:var(--accent);color:var(--on-accent)}
+
+    /* Konten */
+    h1{font-size:1.75rem;line-height:1.3;margin:8px 0 16px}
+    h2{font-size:1.3rem;line-height:1.35;margin:36px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+    h3{font-size:1.12rem;line-height:1.4;margin:26px 0 10px}
+    p{margin:0 0 16px}
+    ul,ol{margin:0 0 16px;padding-left:24px}
+    li{margin-bottom:8px}
+    li>ul,li>ol{margin:8px 0 4px}
+
+    code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.85em;background:var(--code-bg);color:var(--accent);padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
+    pre{margin:0 0 16px;padding:16px;background:var(--card-bg);border:1px solid var(--border);border-radius:8px;overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.85em;line-height:1.5}
+    pre code{background:none;color:inherit;padding:0}
+
+    /* Kartu tanya-jawab */
+    blockquote{margin:20px 0;padding:18px 20px;background:var(--card-bg);border-left:4px solid var(--accent);border-radius:0 8px 8px 0}
+    blockquote p{margin:0 0 8px}
+    blockquote p:last-child{margin-bottom:0}
+    blockquote p:first-of-type{font-weight:700;color:var(--accent)}
+    blockquote p:only-child{font-weight:400;color:var(--text)}
+
+    /* Tabel */
+    .table-wrapper{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 16px;border:1px solid var(--border);border-radius:8px}
+    table{width:100%;border-collapse:collapse;font-size:15px}
+    th{background:var(--header-bg);font-weight:700;text-align:left}
+    th,td{padding:10px 12px;border-bottom:1px solid var(--border)}
+    tbody tr:nth-child(even){background:var(--row-alt)}
+
+    .backtop{text-align:center;margin:32px 0 24px}
+    .backtop a{display:inline-block;padding:12px 22px;border:1px solid var(--border);border-radius:999px;color:var(--accent);text-decoration:none;font-weight:600}
+    .backtop a:hover{background:var(--accent);color:var(--on-accent)}
+
+    @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+    @media print{
+      .top-bar,.toc,.backtop{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-inner">
+      <p class="top-title">Panduan Presentasi SeakuNovel</p>
+    </div>
+  </header>
+
+  <div class="content" id="atas">
+    <nav class="toc" aria-label="Daftar Isi">
+      <h2>Daftar Isi</h2>
+      <ul class="toc-list">
+        <li><a href="#1-gambaran-aplikasi">1. Gambaran aplikasi</a></li>
+        <li><a href="#2-peta-fitur-per-halaman">2. Peta fitur per halaman</a></li>
+        <li><a href="#3-sampul-novel">3. Sampul novel — dari mana gambarnya?</a></li>
+        <li><a href="#4-data-contoh">4. Data contoh (untuk demo)</a></li>
+        <li><a href="#5-urutan-demo">5. Urutan demo yang disarankan</a></li>
+        <li><a href="#6-tanya-jawab">6. Tanya-jawab antisipasi dosen</a></li>
+        <li><a href="#7-lokasi-file">7. Di mana semua file penting?</a></li>
+        <li><a href="#8-struktur-file-proyek">8. Struktur file proyek &amp; fungsinya</a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <h1>Panduan Presentasi SeakuNovel — Peta Fitur &amp; Jawaban Cepat</h1>
+
+      <p>Dokumen ini pegangan kamu saat presentasi: di mana letak setiap fitur, urutan demo yang enak, dan jawaban atas pertanyaan dosen yang paling mungkin muncul.</p>
+
+      <p><strong>Jalankan dulu:</strong> di folder <code>seakunovel</code> jalankan <code>php artisan serve</code>, lalu buka <code>http://127.0.0.1:8000/login</code>. Akun lengkap ada di <code>AKUN_LOGIN.md</code>. Bila data berubah karena percobaan, kembalikan ke keadaan awal dengan <code>php artisan migrate:fresh --seed</code>.</p>
+
+      <!-- 1. Gambaran aplikasi -->
+      <h2 id="1-gambaran-aplikasi">1. Gambaran aplikasi (kalimat pembuka presentasi)</h2>
+
+      <blockquote>
+        <p>SeakuNovel adalah platform baca-tulis novel online berbasis web: pembaca menjelajahi katalog, membaca bab dengan tampilan yang bisa diatur, menyimpan bacaan ke perpustakaan pribadi, berkomentar, dan mengikuti penulis. Pengguna yang ingin menulis harus mengajukan izin dulu dan disetujui admin. Admin mengelola seluruh data lewat panel admin.</p>
+      </blockquote>
+
+      <ul>
+        <li>Stack: Laravel 11 (PHP), Blade + Tailwind CSS (CDN) + Alpine.js, database SQLite (file lokal), server Laragon.</li>
+        <li>Bahasa antarmuka: Bahasa Indonesia.</li>
+        <li>Desain mengikuti referensi Stitch ("SeakuNovel Reader View Experience") — sebut ini bila dosen bertanya soal tampilan.</li>
+      </ul>
+
+      <!-- 2. Peta fitur per halaman -->
+      <h2 id="2-peta-fitur-per-halaman">2. Peta fitur per halaman (di mana letaknya)</h2>
+
+      <p>Menu utama ada di <strong>sidebar kiri</strong> (di HP: ikon menu di kiri atas): <strong>Beranda, Perpustakaan, Studio Penulis, Peringkat, Pengaturan</strong>. Di bawahnya ada kartu streak membaca dan tombol keluar (logout) — logout selalu terlihat, termasuk di mobile.</p>
+
+      <h3 id="2-1-halaman-login">2.1 Halaman Login (<code>/login</code>)</h3>
+
+      <ul>
+        <li>Dua tab: <strong>Masuk</strong> dan <strong>Daftar</strong>. Panel kiri berisi branding + foto rak buku.</li>
+        <li>Login bisa pakai <strong>email</strong> atau <strong>ID Anggota</strong> (member_code, format <code>1926xxxxxx</code>) — sebut ini, ini fitur khas di PRD.</li>
+        <li>Tombol <strong>Masuk Cepat (Akun Demo)</strong>: form terpisah, sekali klik langsung masuk sebagai pembaca demo. Ini tombol untuk demo live.</li>
+        <li>Password tersembunyi bisa ditampilkan (ikon mata), ada loading state saat submit, error validasi tampil per field.</li>
+        <li>Register: nama, email, password (minimal 8 karakter). Server membuatkan member_code unik otomatis.</li>
+        <li>Belum login membuka <code>/</code> akan diarahkan ke <code>/login</code> (302).</li>
+      </ul>
+
+      <h3 id="2-2-beranda-jelajah">2.2 Beranda / Jelajah (<code>/explore</code>, menu "Beranda")</h3>
+
+      <ul>
+        <li><strong>Hero featured</strong> di atas: novel unggulan + progres baca kamu bila novel itu pernah kamu baca.</li>
+        <li><strong>Pencarian</strong>: kotak cari di header atas (judul/penulis). <strong>Filter genre</strong>: pill di atas grid — Semua, Fantasi, Romansa, Sci-Fi, Misteri, Slice of Life.</li>
+        <li><strong>Kartu novel</strong>: sampul, judul, penulis, genre, jumlah bab, rating, pembaca. Dua tombol: <strong>Baca Sekarang</strong> dan <strong>+ Perpustakaan</strong> (berubah jadi "✓ Tersimpan" bila sudah disimpan).</li>
+        <li>"Baca Sekarang" cerdas: bila kamu sudah menyimpan &amp; membaca novel itu, tombolnya mengarah ke <strong>bab terakhir yang dibaca</strong>, bukan bab 1.</li>
+        <li>Pagination 9 novel per halaman.</li>
+      </ul>
+
+      <h3 id="2-3-detail-novel">2.3 Detail Novel (<code>/novels/{slug}</code>, klik kartu novel)</h3>
+
+      <ul>
+        <li>Hero besar: sampul, judul, penulis, genre, sinopsis, statistik (bab/pembaca/rating).</li>
+        <li>Tombol <strong>Ikuti Penulis / Mengikuti</strong> (tersimpan sungguhan, ada jumlah pengikut) dan <strong>Mulai/Lanjutkan Membaca</strong>.</li>
+        <li><strong>Daftar bab</strong> lengkap dengan status: centang hijau = sudah dibaca, ikon play = sedang dibaca, lingkaran kosong = belum. Tiap bab ada estimasi "±N mnt baca".</li>
+        <li><strong>Novel Terkait</strong>: 4 novel se-genre di bawah.</li>
+      </ul>
+
+      <h3 id="2-4-halaman-baca">2.4 Halaman Baca (<code>/novels/{slug}/read/{bab}</code>)</h3>
+
+      <ul>
+        <li>Panel <strong>Tampilan Baca</strong> (ikon pengaturan di bar baca): tema <strong>Terang / Sepia / Gelap</strong>, ukuran font <strong>A− / A+</strong>, jarak baris. Pengaturan ini <strong>tersimpan di browser</strong> (localStorage) — ganti bab tidak reset.</li>
+        <li><strong>Dropdown bab</strong> di atas untuk loncat bab (bab aktif ditandai).</li>
+        <li>Ikon hati = simpan ke perpustakaan; bintang = <strong>Beri Apresiasi</strong> (tersimpan, ada hitungannya).</li>
+        <li>Format tulisan penulis: <code>**tebal**</code>, <code>*miring*</code>, baris diawali <code>&gt;</code> jadi kutipan — ter-render aman (teks lain tetap di-escape).</li>
+        <li><strong>Komentar</strong> di bawah: tulis komentar (terbaru di atas), terhitung per bab, ada pagination 15 komentar/halaman.</li>
+        <li>Progres perpustakaan otomatis terbarui saat kamu membaca bab ("Bab terakhir" + persen).</li>
+      </ul>
+
+      <h3 id="2-5-perpustakaan">2.5 Perpustakaan (<code>/library</code>, menu "Perpustakaan")</h3>
+
+      <ul>
+        <li>Semua novel yang kamu simpan, dengan <strong>bar progres %</strong> dan tombol <strong>Lanjut Baca</strong> (ke bab terakhir dibaca).</li>
+        <li>Tombol <strong>Hapus</strong> memakai dialog konfirmasi ("Hapus? Ya/Batal") supaya tidak salah sentuh.</li>
+        <li>Tab navigasi bisa digerakkan keyboard (panah kiri/kanan).</li>
+      </ul>
+
+      <h3 id="2-6-peringkat">2.6 Peringkat (<code>/ranking</code>, menu "Peringkat")</h3>
+
+      <ul>
+        <li>10 novel terpopuler berdasarkan jumlah pembaca (<code>views_count</code>).</li>
+        <li>Angka pembaca dihitung sekali per pengguna per novel per 6 jam (pakai cache) — jadi tidak bisa dimanipulasi dengan refresh berulang. Ini poin_plus bila dosen tanya soal ranking.</li>
+      </ul>
+
+      <h3 id="2-7-studio-penulis">2.7 Studio Penulis (<code>/studio</code>, menu "Studio Penulis") — khusus penulis</h3>
+
+      <p>Halaman ini punya dua rupa:</p>
+
+      <ul>
+        <li><strong>Pembaca biasa</strong>: melihat halaman <strong>"Menjadi Penulis"</strong> — penjelasan + form pengajuan (alasan opsional). Setelah mengajukan, tampil status <strong>"Pengajuan Menunggu Persetujuan"</strong>. Menulis adalah aksi yang dijaga server: POST terbit dari akun yang belum disetujui ditolak (403).</li>
+        <li><strong>Penulis yang disetujui / admin</strong>: form terbit novel baru:
+          <ul>
+            <li>Judul, genre (5 pilihan tetap — divalidasi server dengan <code>in:</code>), sinopsis, judul bab 1, isi bab 1.</li>
+            <li><strong>Unggah sampul</strong>: klik area dropzone, JPG/PNG/WebP maks 2 MB. Boleh dikosongkan → sampul otomatis dari foto genre.</li>
+            <li><strong>Toolbar</strong> Bold/Italic/Kutipan berfungsi membungkus teks yang diseleksi.</li>
+            <li><strong>Autosave draf</strong> ke browser: isi form tersimpan otomatis (badge "Draf tersimpan otomatis") dan pulih bila halaman dimuat ulang.</li>
+            <li>Novel baru langsung tampil di katalog Beranda.</li>
+            <li>Di bawah: <strong>Karya Saya</strong> — tiap kartu ada form <strong>Tambah Bab</strong>, form <strong>Ganti Sampul</strong>, dan sampulnya.</li>
+          </ul>
+        </li>
+        <li>Jadi role itu tiga: <code>user</code> (pembaca) → <code>writer</code> (disetujui) → <code>admin</code>. Semua dicek middleware/kontroler, bukan hanya tampilan.</li>
+      </ul>
+
+      <h3 id="2-8-pengaturan">2.8 Pengaturan (<code>/settings</code>, menu "Pengaturan")</h3>
+
+      <ul>
+        <li>Ubah nama, email, bio. Email harus unik (tidak bisa meniru akun lain).</li>
+        <li>Yang <strong>belum ada</strong> (sebut jujur bila ditanya): ganti password, foto profil (avatar inisial), hapus akun.</li>
+      </ul>
+
+      <h3 id="2-9-panel-admin">2.9 Panel Admin (menu sidebar "Panel Admin" — hanya terlihat oleh admin)</h3>
+
+      <ul>
+        <li><strong>Dashboard</strong> (<code>/admin</code>): 5 kartu statistik (pengguna, novel, bab, komentar, total pembaca) + novel terpopuler + pengguna terbaru + komentar terbaru. Bila ada pengajuan penulis pending, muncul banner pengingat.</li>
+        <li><strong>Pengguna</strong> (<code>/admin/users</code>): cari pengguna, lihat role &amp; jumlah novel, <strong>Jadikan Admin/Jadikan User</strong>, <strong>Hapus pengguna</strong> (semua karya/komentarnya ikut terhapus). Akun sendiri dan admin terakhir tidak bisa diubah/dihapus.</li>
+        <li><strong>Novel</strong> (<code>/admin/novels</code>): cari/filter genre; <strong>Edit</strong> = ubah judul, genre, sinopsis, jumlah pembaca, rating, dan <strong>ganti sampul</strong> (slug tidak berubah supaya link lama tetap jalan); <strong>Hapus</strong> novel beserta bab &amp; komentarnya.</li>
+        <li><strong>Edit Bab</strong>: dari halaman edit novel — ubah judul/isi bab atau hapus bab.</li>
+        <li><strong>Komentar</strong> (<code>/admin/comments</code>): moderasi — hapus komentar yang tidak pantas, lengkap dengan konteks novel &amp; babnya.</li>
+        <li><strong>Pengajuan Penulis</strong> (<code>/admin/writer-requests</code>): daftar pengajuan (bisa difilter status), <strong>Setujui</strong> (akun jadi penulis) / <strong>Tolak</strong> (dengan konfirmasi; pengguna bisa mengajukan lagi).</li>
+      </ul>
+
+      <!-- 3. Sampul novel -->
+      <h2 id="3-sampul-novel">3. Sampul novel — dari mana gambarnya?</h2>
+
+      <ul>
+        <li>Bila penulis/admin mengunggah sampul, file itu yang tampil di semua tempat (Beranda, detail, perpustakaan, peringkat, studio, panel admin). File tersimpan di <code>public/images/covers/users/</code>.</li>
+        <li>Bila tidak diunggah, tampil foto genre default dari Wikimedia Commons (bebas lisensi): Fantasi = Kastil Neuschwanstein, Romansa = pelabuhan senja, Sci-Fi = Bumi dari ISS, Misteri = mercusuar badai, Slice of Life = kafe trotoar. File di <code>public/images/covers/</code>.</li>
+        <li>Di atas foto selalu ada gradasi genre + efek tulang buku + judul, supaya teks tetap terbaca.</li>
+      </ul>
+
+      <!-- 4. Data contoh -->
+      <h2 id="4-data-contoh">4. Data contoh (untuk demo — tidak perlu dijelaskan panjang)</h2>
+
+      <ul>
+        <li>4 akun (lihat <code>AKUN_LOGIN.md</code>): 1 admin, 2 penulis, 1 pembaca demo.</li>
+        <li>15 novel (3 per genre), masing-masing 5 bab berisi cerita utuh Bahasa Indonesia = 75 bab, 14 komentar diskusi, perpustakaan demo berisi 3 novel dengan progres 100%/60%/20%.</li>
+        <li>Unggulan presentasi: "Sang Penjaga Arsip Langit" (Fantasi) — bab 1 paling panjang; "Hotel Tanpa Lantai Tujuh" (Misteri) dan "Orbit Terakhir Nusantara-1" (Sci-Fi) juga bagus untuk dibaca live.</li>
+        <li>Reset total kapan pun: <code>php artisan migrate:fresh --seed</code> (menghapus data percobaan, mengembalikan keadaan di atas).</li>
+      </ul>
+
+      <!-- 5. Urutan demo -->
+      <h2 id="5-urutan-demo">5. Urutan demo yang disarankan (±10 menit)</h2>
+
+      <ol>
+        <li><strong>Login demo</strong> — klik "Masuk Cepat (Akun Demo)". Cerita: pembaca.</li>
+        <li><strong>Beranda</strong> — tunjukkan hero, filter genre (klik Misteri), cari judul di header. Klik "+ Perpustakaan" pada satu novel → berubah "✓ Tersimpan".</li>
+        <li><strong>Baca novel</strong> — buka "Sang Penjaga Arsip Langit" bab 1: ganti tema ke Sepia lalu Gelap, perbesar font, loncat bab lewat dropdown, kasih komentar, klik apresiasi bintang. Pergi ke Perpustakaan: progresnya sudah bergerak.</li>
+        <li><strong>Peringkat</strong> — tunjukkan top 10.</li>
+        <li><strong>Jadi penulis (alur izin)</strong> — masih sebagai demo: buka Studio Penulis → halaman pengajuan → kirim pengajuan dengan alasan singkat. (Di sinilah poin "fitur tidak bisa diakses sembarang pengguna".)</li>
+        <li><strong>Persetujuan admin</strong> — logout, login admin → banner di Dashboard → Panel Admin → Pengajuan Penulis → <strong>Setujui</strong>. Melihat juga menu Pengguna/Novel/Komentar sebentar.</li>
+        <li><strong>Terbit karya</strong> — login balik sebagai demo (sekarang sudah penulis): Studio → terbitkan novel baru dengan sampul unggahan (siapkan 1 file JPG) → tunjukkan novel barunya muncul di Beranda dengan sampul itu. Tambah bab kedua dari kartu Karya Saya.</li>
+        <li><strong>Penutup</strong>: kartu streak di sidebar (hari beruntun membaca terhitung dari aktivitas asli), Pengaturan profil.</li>
+      </ol>
+
+      <p>Tips: siapkan 1 foto contoh di Desktop untuk langkah 7. Hard refresh <code>Ctrl+F5</code> bila gambar lama masih terlihat.</p>
+
+      <!-- 6. Tanya-jawab antisipasi -->
+      <h2 id="6-tanya-jawab">6. Tanya-jawab antisipasi dosen</h2>
+
+      <blockquote>
+        <p><strong>"Bagaimana keamanan login?"</strong></p>
+        <p>Password di-hash bcrypt via fitur Laravel (<code>hashed</code> cast). Login bisa pakai email atau ID anggota; pesan error sengaja generik (tidak membocorkan akun mana yang terdaftar). Session di-regenerate setiap login/logout (anti session fixation). Semua form POST memakai token CSRF. Route sensitif dibatasi throttle (login 10×/menit, register &amp; demo 5×/menit, komentar/studio 10×/menit). Kolom <code>role</code> tidak bisa diisi dari form registrasi (mass-assignment ditutup).</p>
+      </blockquote>
+
+      <blockquote>
+        <p><strong>"Bagaimana pembagian aksesnya?"</strong></p>
+        <p>Tiga role: pembaca, penulis, admin. Studio diblokir server (403) untuk yang belum disetujui — bukan sekadar disembunyikan. Panel admin dilindungi middleware khusus (non-admin → 403, tamu → redirect login). Penulis hanya bisa menambah bab/mengganti sampul karyanya sendiri (cek kepemilikan). Admin terakhir &amp; akun sendiri tidak bisa dihapus/diturunkan rolenya.</p>
+      </blockquote>
+
+      <blockquote>
+        <p><strong>"Data tersimpan di mana? Apa basis datanya?"</strong></p>
+        <p>SQLite (file lokal) untuk demo — migrasi Laravel membuatnya portabel; struktur tabelnya relasional: users, novels, chapters, comments, libraries (pivot progres), follows, appreciations, writer_requests. Pindah ke MySQL cukup ganti <code>.env</code>.</p>
+      </blockquote>
+
+      <blockquote>
+        <p><strong>"Fitur apa yang paling menonjol secara teknis?"</strong></p>
+        <p>(a) Alur persetujuan penulis end-to-end (request → review admin → role berubah → akses terbuka). (b) Progres baca persisten: pivot perpustakaan menyimpan bab terakhir + persen, dipakai tombol "Lanjut Baca" dan status bab di detail. (c) Sampul unggahan dengan fallback otomatis per genre (accessor <code>cover_url</code>). (d) Anti-manipulasi ranking: views dihitung sekali per pengguna per 6 jam via cache. (e) Tema/font reader persisten di browser. (f) Desain mengikuti referensi Stitch per halaman.</p>
+      </blockquote>
+
+      <blockquote>
+        <p><strong>"Apa yang belum dikerjakan / keterbatasannya?"</strong> (jawab jujur, ini poin plus)</p>
+        <p>Belum ada: ganti password di Pengaturan, edit novel oleh penulis sendiri (saat ini edit novel penuh di Panel Admin; penulis bisa tambah bab + ganti sampul), notifikasi real-time, pembayaran/premium, aplikasi mobile (web responsif dulu). Komentar tidak bisa diedit/dihapus pemiliknya (admin yang memmoderasi). Tema reader tersimpan per browser/perangkat, belum per akun.</p>
+      </blockquote>
+
+      <blockquote>
+        <p><strong>"Streak membaca itu dari mana?"</strong></p>
+        <p>Dihitung server dari tanggal unik aktivitas (pembaruan progres perpustakaan + komentar), dihitung mundur dari hari ini/kemarin — bukan angka hiasan.</p>
+      </blockquote>
+
+      <blockquote>
+        <p><strong>"Kenapa ada tombol Masuk Cepat demo?"</strong></p>
+        <p>Untuk keperluan evaluasi/demo: evaluator langsung masuk tanpa registrasi. Di luar demo, tombol itu bisa dimatikan lewat env — sebut hanya bila ditanya.</p>
+      </blockquote>
+
+      <blockquote>
+        <p><strong>"Struktur kodenya bagaimana?"</strong></p>
+        <p>Pola Laravel standar: route di <code>routes/web.php</code>, controller per domain (Auth, Novel, Chapter, Library, Writer, Profile, Admin*), model Eloquent dengan relasi, view Blade di <code>resources/views</code>, 38 route terdaftar. Ada test otomatis: <code>php artisan test</code> → 17 test hijau (auth tanpa bypass, komentar mismatch 404, genre whitelist, unggah sampul + ownership, alur persetujuan penulis, otorisasi admin).</p>
+      </blockquote>
+
+      <!-- 7. Di mana semua file penting? -->
+      <h2 id="7-lokasi-file">7. Di mana semua file penting?</h2>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>Kebutuhan</th><th>Lokasi</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Akun &amp; password</td><td><code>AKUN_LOGIN.md</code></td></tr>
+            <tr><td>Panduan ini</td><td><code>PANDUAN_PRESENTASI.md</code></td></tr>
+            <tr><td>Daftar route</td><td><code>php artisan route:list</code></td></tr>
+            <tr><td>Jalankan test</td><td><code>php artisan test</code></td></tr>
+            <tr><td>Reset data demo</td><td><code>php artisan migrate:fresh --seed</code></td></tr>
+            <tr><td>Sampul unggahan pengguna</td><td><code>public/images/covers/users/</code></td></tr>
+            <tr><td>Sampul default per genre</td><td><code>public/images/covers/</code></td></tr>
+            <tr><td>Kode backend</td><td><code>app/Http/Controllers/</code>, <code>app/Models/</code></td></tr>
+            <tr><td>Tampilan</td><td><code>resources/views/</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 8. Struktur file proyek -->
+      <h2 id="8-struktur-file-proyek">8. Struktur file proyek &amp; fungsinya</h2>
+
+      <p>Proyek ini memakai Laravel 11. Folder <code>vendor/</code> dan <code>storage/</code> adalah hasil generate otomatis — tidak ditulis tangan dan tidak perlu dibaca saat presentasi. Fokus baca (dan jawab pertanyaan dosen) cukup di <code>app/</code>, <code>database/</code>, <code>resources/views/</code>, <code>routes/</code>, dan <code>tests/</code>.</p>
+
+      <pre>seakunovel/
+├─ app/                  → logika aplikasi (controller, model, middleware)
+│  ├─ Http/Controllers/  → pengendali per halaman/fitur
+│  ├─ Http/Middleware/   → penjaga akses (admin)
+│  ├─ Models/            → representasi tabel database
+│  └─ Providers/         → layanan bersama (data sidebar)
+├─ bootstrap/            → konfigurasi inti Laravel (middleware, providers)
+├─ config/               → konfigurasi bawaan (database, session, cache, dst.)
+├─ database/             → migrasi, seeder, file SQLite
+│  ├─ migrations/        → skema tabel (riwayat perubahan database)
+│  ├─ seeders/           → data contoh presentasi
+│  └─ database.sqlite    → seluruh data aplikasi
+├─ public/               → file yang bisa diakses browser langsung
+│  ├─ index.php          → pintu masuk semua request web
+│  └─ images/covers/     → sampul genre default + folder users/ (unggahan)
+├─ resources/views/      → tampilan Blade per halaman
+├─ routes/web.php        → semua URL aplikasi (38 route)
+├─ tests/                → test otomatis (17 test)
+├─ .env                  → konfigurasi aktif (RAHASIA — kunci aplikasi, jangan disebar)
+├─ composer.json         → daftar library PHP
+└─ artisan               → perintah CLI (serve, migrate, test)</pre>
+
+      <h3><code>app/Http/Controllers/</code></h3>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>File</th><th>Fungsi</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>AuthController.php</code></td><td>Login, register, login demo, logout; membuat ID anggota (member_code) unik</td></tr>
+            <tr><td><code>NovelController.php</code></td><td>Halaman Beranda (filter genre + pencarian), detail novel, peringkat, tombol Ikuti Penulis</td></tr>
+            <tr><td><code>ChapterController.php</code></td><td>Halaman baca (progres + hitungan pembaca anti-refresh), komentar bab, tombol apresiasi</td></tr>
+            <tr><td><code>LibraryController.php</code></td><td>Perpustakaan pribadi: daftar simpanan + simpan/hapus novel</td></tr>
+            <tr><td><code>WriterController.php</code></td><td>Studio Penulis: gerbang pengajuan penulis, terbitkan novel, tambah bab, ganti sampul</td></tr>
+            <tr><td><code>ProfileController.php</code></td><td>Pengaturan profil (nama, email, bio)</td></tr>
+            <tr><td><code>Admin/DashboardController.php</code></td><td>Dashboard admin, kelola pengguna (role/hapus), moderasi komentar, setujui/tolak pengajuan penulis</td></tr>
+            <tr><td><code>Admin/NovelAdminController.php</code></td><td>Admin mengelola semua novel &amp; bab (edit/hapus, ganti sampul)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><code>app/Models/</code> (+ Middleware + Providers)</h3>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>File</th><th>Fungsi</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>User.php</code></td><td>Akun pengguna; relasi novel/simpanan/follow/apresiasi/pengajuan; cek isAdmin()/isWriter(); kolom role tidak bisa diisi dari form daftar</td></tr>
+            <tr><td><code>Novel.php</code></td><td>Novel; relasi penulis/bab/komentar/pembaca; penghitung sampul cover_url (unggahan → fallback foto genre); filter pencarian</td></tr>
+            <tr><td><code>Chapter.php</code></td><td>Bab novel; relasi komentar &amp; apresiasi</td></tr>
+            <tr><td><code>Comment.php</code></td><td>Komentar pembaca</td></tr>
+            <tr><td><code>Follow.php</code></td><td>Tabel pengikut penulis (siapa mengikuti siapa)</td></tr>
+            <tr><td><code>Appreciation.php</code></td><td>Tabel apresiasi bab (siapa mengapresiasi bab mana)</td></tr>
+            <tr><td><code>WriterRequest.php</code></td><td>Pengajuan menjadi penulis (status menunggu/disetujui/ditolak)</td></tr>
+            <tr><td><code>Middleware/AdminMiddleware.php</code></td><td>Penjaga area /admin — bukan admin ditolak 403</td></tr>
+            <tr><td><code>Providers/AppServiceProvider.php</code></td><td>Menyediakan data sidebar otomatis: streak membaca, jumlah perpustakaan, jumlah pengajuan pending</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><code>database/</code></h3>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>File</th><th>Fungsi</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>migrations/0001_01_01_000000–000002</code></td><td>Tabel bawaan Laravel (users, cache, jobs)</td></tr>
+            <tr><td><code>migrations/2026_01_01_000001</code></td><td>Tabel utama: users (+ID anggota, bio), novels, chapters, comments, libraries (progres baca)</td></tr>
+            <tr><td><code>migrations/2026_01_01_000002</code></td><td>Tabel follows + appreciations</td></tr>
+            <tr><td><code>migrations/2026_01_01_000003</code></td><td>Kolom role di users (user/writer/admin)</td></tr>
+            <tr><td><code>migrations/2026_01_01_000004</code></td><td>Kolom cover_image di novels (path sampul unggahan)</td></tr>
+            <tr><td><code>migrations/2026_01_01_000005</code></td><td>Tabel writer_requests (pengajuan penulis)</td></tr>
+            <tr><td><code>seeders/DatabaseSeeder.php</code></td><td>Data contoh presentasi: 4 akun, 15 novel, 75 bab, 14 komentar — aman dijalankan berulang</td></tr>
+            <tr><td><code>factories/UserFactory.php</code></td><td>Pabrik/Pembuat data user untuk test otomatis</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3><code>resources/views/</code></h3>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>File</th><th>Fungsi</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>layouts/portal.blade.php</code></td><td>Kerangka semua halaman: sidebar menu, kotak pencarian, kartu streak, toast pesan, seksi Panel Admin</td></tr>
+            <tr><td><code>auth/login.blade.php</code></td><td>Halaman login + daftar (tab), tombol Masuk Cepat demo</td></tr>
+            <tr><td><code>novels/explore.blade.php</code></td><td>Beranda/katalog novel</td></tr>
+            <tr><td><code>novels/show.blade.php</code></td><td>Detail novel + daftar bab + status baca</td></tr>
+            <tr><td><code>novels/read.blade.php</code></td><td>Halaman membaca bab + komentar</td></tr>
+            <tr><td><code>novels/library.blade.php</code></td><td>Perpustakaan pribadi pembaca</td></tr>
+            <tr><td><code>novels/ranking.blade.php</code></td><td>Peringkat 10 novel terpopuler</td></tr>
+            <tr><td><code>studio/create.blade.php</code></td><td>Form terbit novel, tambah bab, ganti sampul (penulis)</td></tr>
+            <tr><td><code>studio/request.blade.php</code></td><td>Halaman pengajuan menjadi penulis (pembaca)</td></tr>
+            <tr><td><code>settings/edit.blade.php</code></td><td>Ubah profil</td></tr>
+            <tr><td><code>admin/dashboard.blade.php</code></td><td>Statistik aplikasi untuk admin</td></tr>
+            <tr><td><code>admin/users/index.blade.php</code></td><td>Daftar pengguna, ubah role, hapus pengguna</td></tr>
+            <tr><td><code>admin/novels/index.blade.php</code> + <code>edit.blade.php</code></td><td>Daftar semua novel; edit judul/genre/sinopsis/sampul</td></tr>
+            <tr><td><code>admin/chapters/edit.blade.php</code></td><td>Edit isi bab oleh admin</td></tr>
+            <tr><td><code>admin/comments/index.blade.php</code></td><td>Moderasi komentar</td></tr>
+            <tr><td><code>admin/writer-requests/index.blade.php</code></td><td>Daftar pengajuan penulis + setujui/tolak</td></tr>
+            <tr><td><code>errors/404.blade.php</code>, <code>500.blade.php</code></td><td>Halaman error bermerek SeakuNovel</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>routes/ · tests/ · public/ · root</h3>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th>File</th><th>Fungsi</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>routes/web.php</code></td><td>Seluruh URL aplikasi (38 route) — peta halaman ke controller</td></tr>
+            <tr><td><code>routes/console.php</code></td><td>Perintah artisan bawaan Laravel</td></tr>
+            <tr><td><code>tests/Feature/AdminTest.php</code></td><td>Test otorisasi panel admin (5 test)</td></tr>
+            <tr><td><code>tests/Feature/CoverUploadTest.php</code></td><td>Test unggah sampul + hanya pemilik yang boleh mengganti</td></tr>
+            <tr><td><code>tests/Feature/WriterApprovalTest.php</code></td><td>Test alur pengajuan → disetujui → Studio terbuka</td></tr>
+            <tr><td><code>tests/Feature/SeakuNovelTest.php</code></td><td>Test login, komentar antar-novel ditolak, genre di luar daftar ditolak</td></tr>
+            <tr><td><code>public/index.php</code></td><td>Pintu masuk web — semua request melewati file ini</td></tr>
+            <tr><td><code>public/images/covers/*.jpg</code></td><td>5 foto sampul genre default (Wikimedia Commons, bebas lisensi)</td></tr>
+            <tr><td><code>public/images/covers/users/</code></td><td>Sampul hasil unggahan penulis/admin</td></tr>
+            <tr><td><code>public/images/login-hero.jpg</code></td><td>Foto rak buku di panel login</td></tr>
+            <tr><td><code>.env</code></td><td>Konfigurasi aktif proyek (kunci aplikasi di dalamnya — JANGAN dibagikan)</td></tr>
+            <tr><td><code>.env.example</code></td><td>Contoh konfigurasi aman untuk dibagikan/dipakai ulang</td></tr>
+            <tr><td><code>composer.json</code></td><td>Daftar library PHP yang dipakai aplikasi</td></tr>
+            <tr><td><code>artisan</code></td><td>Pintu perintah terminal: php artisan serve / migrate / test</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>Bila dosen bertanya "kode fiturnya di mana?", jawab dengan pasangan controller + view-nya dari tabel di atas. Contoh alur: tombol Beri Apresiasi ada di <code>novels/read.blade.php</code> → route <code>chapters.appreciate</code> di <code>routes/web.php</code> → <code>ChapterController@toggleAppreciation</code> → tabel <code>appreciations</code>.</p>
+
+      <p class="backtop"><a href="#atas">↑ ke atas</a></p>
+    </main>
+  </div>
+</body>
+</html>
